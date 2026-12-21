@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from 'astro:content';
+import SummerLayout from '../../../layouts/SummerLayout.astro';
+import RelatedLinks from '../../../components/summer/RelatedLinks.astro';
+import Tags from '../../../components/summer/Tags.astro';
+import { getGames, today } from '../../../lib/content';
+import { postHref } from '../../../lib/paths';
+const games = await getGames();
+const sections = new Map<string, typeof cards>();
+const cards = await Promise.all(games.map(async game => ({ game, Body: (await render(game)).Content, links: (await Promise.all(game.data.relatedPosts.map(item => getEntry(item)))).flatMap(post => post && post.data.date <= today() ? [{ title: post.data.title, url: postHref(post.id) }] : []) })));
+for (const card of cards) for (const genre of new Set(card.game.data.genres)) {
+  const group = sections.get(genre) ?? [];
+  group.push(card); sections.set(genre, group);
+}
+const seen = new Set<string>();
+---
+<SummerLayout title="游戏经历" kind="游戏经历" indexable={games.length > 0}>
+  <div class="stack"><section class="card"><h1 class="section-title">游戏经历</h1>{!games.length && <p class="muted">暂无游戏记录。</p>}</section>
+    {[...sections].map(([genre, group]) => <section class="card"><h2 class="section-title">{genre}</h2><div class="stack">{group.map(({ game, Body, links }) => {
+      const id = seen.has(game.id) ? undefined : game.id;
+      seen.add(game.id);
+      return <article class="rounded-xl border border-(--line-divider) p-4" id={id}><h3 class="font-bold">{game.data.title}</h3>
+        <p class="muted">{[game.data.platform, game.data.playHours === undefined ? '' : game.data.playHours + ' 小时', game.data.date].filter(Boolean).join(' · ')}</p>
+        {game.data.impression && <p>{game.data.impression}</p>}
+        <Tags tags={game.data.tags} /><div class="article prose dark:prose-invert"><Body /></div><RelatedLinks title="相关拆解" links={links} />
+      </article>;
+    })}</div></section>)}
+  </div>
+</SummerLayout>

@@ -1,0 +1,5 @@
+---
+interface Props { title?: string; links: { title: string; url: string }[] }
+const { title = '相关内容', links } = Astro.props;
+---
+{links.length > 0 && <section class="mt-6 border-t border-(--line-divider) pt-4"><h2 class="font-bold">{title}</h2><ul class="pill-row">{links.map(link => <li><a class="pill" href={link.url}>{link.title} →</a></li>)}</ul></section>}

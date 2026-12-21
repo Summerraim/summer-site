@@ -1,0 +1,36 @@
+---
+import { navigation, site } from '../../config/site';
+import { href } from '../../lib/paths';
+import Search from './Search.svelte';
+import ThemeToggle from './ThemeToggle.astro';
+const { home = false } = Astro.props;
+---
+<nav class="site-nav" aria-label="主导航" data-pagefind-ignore>
+  <a class="brand" href={href('/')}>{site.name}</a>
+  <div class="menu">
+    {navigation.map(item => item.children ? (
+      <details name="site-menu">
+        <summary>{item.label} <span aria-hidden="true">⌄</span></summary>
+        <ul class="submenu">{item.children.map(child => <li><a href={href(child.path)} aria-current={Astro.url.pathname === href(child.path) ? 'page' : undefined}>{child.label}</a></li>)}</ul>
+      </details>
+    ) : <a href={href(item.path)} aria-current={Astro.url.pathname === href(item.path) ? 'page' : undefined}>{item.label}</a>)}
+  </div>
+  {home && <Search client:load indexUrl={href('/pagefind/pagefind.js')} />}
+  <ThemeToggle />
+</nav>
+<script>
+  const nav = document.querySelector('.site-nav');
+  const close = () => nav?.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));
+  document.addEventListener('click', event => { if (event.target instanceof Node && !nav?.contains(event.target)) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') { nav?.querySelector<HTMLElement>('details[open] summary')?.focus(); close(); } });
+</script>
+<style>
+  .site-nav{display:flex;align-items:center;gap:.65rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--card-bg) 90%,transparent);border-radius:0 0 var(--radius-large) var(--radius-large);box-shadow:0 8px 24px #18273b20;backdrop-filter:blur(14px);position:relative;z-index:5}
+  .brand{font-size:1.15rem;font-weight:800;color:var(--btn-content);margin-right:auto}
+  .menu{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+  .menu a,summary{display:block;white-space:nowrap;padding:.48rem .6rem;border-radius:.6rem;cursor:pointer}
+  .menu a:hover,summary:hover,.menu a[aria-current]{background:var(--btn-regular-bg);color:var(--btn-content)}
+  details{position:relative} summary{list-style:none} summary::-webkit-details-marker{display:none}
+  .submenu{position:absolute;top:100%;left:0;min-width:9rem;margin:.35rem 0 0;padding:.45rem;list-style:none;background:var(--card-bg);border-radius:.8rem;box-shadow:0 6px 20px #17243a2a;z-index:6}
+  @media(max-width:760px){.site-nav{flex-wrap:wrap}.menu{order:1;width:100%}}
+</style>

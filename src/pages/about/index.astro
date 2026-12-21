@@ -1,0 +1,12 @@
+---
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import { Content, rawContent } from '../../data/about.md';
+import { site } from '../../config/site';
+import { currentWork } from '../../data/home';
+---
+<SummerLayout title="关于我" kind="关于我" indexable={Boolean(rawContent().trim())}>
+  <div class="stack"><article class="card"><h1 class="section-title">关于我</h1>{rawContent().trim() ? <div class="article prose dark:prose-invert max-w-none"><Content /></div> : <p class="muted">暂无内容。</p>}</article>
+  <section class="card"><h2 class="section-title">近况</h2>{currentWork.length ? <ul>{currentWork.map(item => <li>{item.title} · {item.status}</li>)}</ul> : <p class="muted">暂无记录。</p>}</section>
+  <section class="card"><h2 class="section-title">交流与合作</h2>{site.contacts.length ? <ul class="pill-row">{site.contacts.map(contact => <li><a class="pill" href={contact.url}>{contact.label} ↗</a></li>)}</ul> : <p class="muted">暂无公开联系方式。</p>}</section>
+  </div>
+</SummerLayout>

@@ -1,0 +1,12 @@
+<button type="button" class="control" data-theme-toggle aria-pressed="false" aria-label="切换深色模式">◐</button>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  const update = () => button?.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  update();
+  button?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('summer-theme', dark ? 'dark' : 'light'); } catch {}
+    update();
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import { getPosts, getProjects } from '../../lib/content';
+import { postHref, projectHref } from '../../lib/paths';
+import { timeline } from '../../data/timeline';
+const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
+const links = {project:new Set(projects.map(item => item.id)),post:new Set(posts.map(item => item.id))};
+const groups = new Map<string, typeof timeline>();
+for (const item of [...timeline].sort((a,b) => b.date.localeCompare(a.date))) {
+  const month = item.date.slice(0,7);
+  const group = groups.get(month) ?? []; group.push(item); groups.set(month, group);
+}
+---
+<SummerLayout title="时间线" kind="时间线" indexable={timeline.length > 0}>
+  <section class="card"><h1 class="section-title">时间线</h1>
+    {timeline.length === 0 && <p class="muted">暂无时间线记录。</p>}
+    {[...groups].map(([month, items]) => <section class="mb-5"><h2 class="font-bold mb-2">{month.slice(0,4)} 年 {Number(month.slice(5))} 月</h2><ol class="grid gap-3 border-l-2 border-(--primary) pl-4">{items.map(item => {
+      const link = item.link && links[item.link.kind].has(item.link.id) ? (item.link.kind === 'project' ? projectHref : postHref)(item.link.id) : undefined;
+      return <li id={item.id}><time class="muted text-sm" datetime={item.date}>{item.date}</time><h3>{link ? <a class="underline" href={link}>{item.title} →</a> : item.title}</h3>{item.description && <p>{item.description}</p>}</li>;
+    })}</ol></section>)}
+  </section>
+</SummerLayout>

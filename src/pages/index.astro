@@ -1,0 +1,39 @@
+---
+import { getImage } from 'astro:assets';
+import SummerLayout from '../layouts/SummerLayout.astro';
+import Section from '../components/summer/Section.astro';
+import Sidebar from '../components/summer/Sidebar.astro';
+import PostList from '../components/summer/PostList.astro';
+import FeaturedProjects from '../components/summer/FeaturedProjects.svelte';
+import { currentWork, featuredProjectIds, featuredBreakdownIds } from '../data/home';
+import { activityFor, getGames, getPosts, getProjects, selectFeatured } from '../lib/content';
+import { href, projectHref } from '../lib/paths';
+const [projects, games, posts] = await Promise.all([getProjects(), getGames(), getPosts()]);
+const breakdowns = posts.filter(post => post.data.type === 'breakdown');
+const gameNames = new Map(games.map(game => [game.id, game.data.title]));
+const slides = await Promise.all(selectFeatured(projects, featuredProjectIds).map(async ({ id, data }) => ({
+  title: data.title, description: data.description, role: data.role, tags: data.tags,
+  cover: (await getImage({ src: data.cover, width: 1120 })).src, url: projectHref(id),
+})));
+const activity = activityFor(projects, games, posts);
+const units = (kind: string) => kind === '项目' ? '个' : ['技术文章','学习记录','随笔','游戏拆解'].includes(kind) ? '篇' : '条';
+---
+<SummerLayout title="首页" home>
+  <Sidebar slot="sidebar" projects={projects.length} posts={posts.length} breakdowns={breakdowns.length} activityCount={activity.reduce((sum, day) => sum + day.counts.reduce((n, [, count]) => n + count, 0), 0)} />
+  <div class="stack">
+    <Section title="精选项目" id="featured-projects">
+      {slides.length ? <FeaturedProjects client:load slides={slides} /> : <p class="muted">暂无精选项目。</p>}
+      <a class="pill mt-3" href={href('/projects/')}>查看全部项目 →</a>
+    </Section>
+    <Section title="精选游戏拆解" id="featured-breakdowns">
+      <PostList posts={selectFeatured(breakdowns, featuredBreakdownIds)} gameNames={gameNames} />
+      <a class="pill mt-3" href={href('/game-breakdown/articles/')}>查看全部拆解 →</a>
+    </Section>
+    <Section title="正在进行" id="in-progress">
+      {currentWork.length ? <div class="stack">{currentWork.map(item => <article><h3 class="font-bold">{item.title} <span class="pill">{item.status}</span></h3>{item.description && <p>{item.description}</p>}{item.note && <p>{item.note}</p>}{item.date && <time class="muted" datetime={item.date}>{item.date}</time>}</article>)}</div> : <p class="muted">暂无记录。</p>}
+    </Section>
+    <Section title="最近动态" id="recent-activity">
+      {activity.length ? <ul>{activity.map(({ date, counts }) => <li><time datetime={date}>{date}</time> · {counts.map(([kind, count]) => '更新了 ' + count + ' ' + units(kind) + kind).join('、')}</li>)}</ul> : <p class="muted">最近七天暂无更新</p>}
+    </Section>
+  </div>
+</SummerLayout>

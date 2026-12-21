@@ -1,0 +1,10 @@
+---
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import { Content, rawContent } from '../../data/skills.md';
+
+---
+<SummerLayout title="技能总览" kind="技能总览" indexable={Boolean(rawContent().trim())}>
+  <div class="stack"><article class="card"><h1 class="section-title">技能总览</h1>{rawContent().trim() ? <div class="article prose dark:prose-invert max-w-none"><Content /></div> : <p class="muted">暂无内容。</p>}</article>
+
+  </div>
+</SummerLayout>

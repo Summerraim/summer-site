@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:where(.dark, .dark *));
+:root{color-scheme:light;--text:#17253a;--muted:#58687b;--hue:240}
+:root.dark{color-scheme:dark;--text:#ebf0fa;--muted:#adbbce}
+body{margin:0;background:var(--page-bg);color:var(--text);font-family:system-ui,'Microsoft YaHei','PingFang SC',sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}a:hover{color:var(--btn-content)}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.wrap{width:min(76rem,calc(100% - 2rem));margin-inline:auto}.masthead{position:relative}.site-body{position:relative;margin-top:1.1rem}.site-body main{min-width:0}.home-grid{margin-top:-1.2rem;display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,3fr);gap:1rem}.home-grid aside{display:grid;align-content:start;gap:1rem}
+.summer-banner{position:absolute;inset:0 0 auto;height:50vh;min-height:18rem;overflow:hidden;background:#27415d linear-gradient(180deg,#051a3f15,#091a3c45);background-image:linear-gradient(180deg,#051a3f15,#091a3c65),var(--banner-image);background-size:cover;background-position:center;color:white}
+body:has(.summer-banner) .masthead{height:max(50vh,18rem)}
+.banner-title{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;text-shadow:0 3px 12px #0009;padding:4rem 1rem}
+.banner-title h1{font-size:clamp(2.9rem,8vw,5.2rem);line-height:1;margin:0 0 .8rem;letter-spacing:.035em}.banner-title p{font-size:1.2rem;margin:0}.banner-title .intro{font-size:1rem;margin-top:.4rem}.banner-wave{position:absolute;bottom:-1px;left:0;width:100%;height:2.7rem;fill:var(--page-bg)}
+.card{background:var(--card-bg);border-radius:var(--radius-large);padding:clamp(1rem,2vw,1.6rem);box-shadow:0 5px 16px #11263c0b}.stack{display:grid;gap:1rem}.muted{color:var(--muted)}.pill,.control{display:inline-block;border:0;background:var(--btn-regular-bg);color:var(--btn-content);border-radius:.65rem;padding:.25rem .65rem;font-size:.88rem}.control:hover{background:var(--btn-regular-bg-hover)}.pill-row{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;margin:.5rem 0 0;padding:0}.section-title{font-size:1.4rem;font-weight:750;margin:0 0 .85rem}.site-footer{text-align:center;color:var(--muted);font-size:.88rem;padding:2rem 0}.article a:not(.pill){text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.home-grid{grid-template-columns:1fr}.home-grid main{grid-row:1}}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background-color .16s,color .16s}}

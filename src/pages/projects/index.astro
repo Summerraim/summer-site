@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import Tags from '../../components/summer/Tags.astro';
+import { getProjects } from '../../lib/content';
+import { projectHref } from '../../lib/paths';
+const projects = await getProjects();
+---
+<SummerLayout title="项目" indexable={false}>
+  <section class="card"><h1 class="section-title">项目</h1>
+    {projects.length === 0 ? <p class="muted">暂无项目。</p> : <div class="grid gap-4 md:grid-cols-2">{projects.map(({id, data}) => <article class="overflow-hidden rounded-xl border border-(--line-divider)">
+      <a href={projectHref(id)}><Image src={data.cover} alt={data.title} width={640} class="aspect-video w-full object-cover" /></a>
+      <div class="p-4"><h2 class="font-bold"><a href={projectHref(id)}>{data.title}</a></h2><p>{data.description}</p><p class="muted">我的职责：{data.role}</p><Tags tags={data.tags} /></div>
+    </article>)}</div>}
+  </section>
+</SummerLayout>

@@ -1,0 +1,36 @@
+---
+import '../styles/variables.styl';
+import '../styles/summer.css';
+import Nav from '../components/summer/Nav.astro';
+import { site } from '../config/site';
+import { href } from '../lib/paths';
+interface Props { title: string; home?: boolean; kind?: string; indexable?: boolean; }
+const { title, home = false, kind = '页面', indexable = true } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN" style={`--hue: ${site.hue}`}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={site.intro || 'Summer 的游戏开发与设计记录'} />
+  <title>{home ? site.name : title + ' · ' + site.name}</title>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <script is:inline>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('summer-theme') === 'dark'); } catch {}
+  </script>
+</head>
+<body>
+  {home && <div class="summer-banner" style={`--banner-image: url('${href('/assets/desktop-banner/1.webp')}')`}>
+    <div class="banner-title"><h1>{site.name}</h1><p>{site.subtitle}</p>{site.intro && <p class="intro">{site.intro}</p>}</div>
+    <svg class="banner-wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 19 C240 -12 420 49 720 23 S1190 2 1440 22 V50 H0Z" opacity=".5"/><path d="M0 34 C290 2 490 51 810 30 S1170 18 1440 36 V50 H0Z"/></svg>
+  </div>}
+  <header class="wrap masthead"><Nav home={home} /></header>
+  <div class:list={['wrap', 'site-body', { 'home-grid': home }]}>
+    {home && <aside data-pagefind-ignore><slot name="sidebar" /></aside>}
+    <main data-pagefind-body={indexable && !home ? '' : undefined}>
+      <span hidden data-pagefind-meta="title[data-title], type[data-kind]" data-title={title} data-kind={kind}></span>
+      <slot />
+    </main>
+  </div>
+  <footer class="wrap site-footer" data-pagefind-ignore>© {new Date().getFullYear()} Summer · <a href="https://github.com/matsuzaka-yuki/Mizuki">Mizuki</a></footer>
+</body>
+</html>

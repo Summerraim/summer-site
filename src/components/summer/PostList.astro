@@ -1,0 +1,24 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { postHref } from '../../lib/paths';
+import { postLabels } from '../../lib/post-types';
+import Tags from './Tags.astro';
+interface Props { posts: CollectionEntry<'posts'>[]; gameNames?: Map<string, string>; showType?: boolean; inlineTypes?: string[]; }
+const { posts, gameNames = new Map(), showType = false, inlineTypes = [] } = Astro.props;
+const rows = await Promise.all(posts.map(async post => ({ post, Body: inlineTypes.includes(post.data.type) ? (await render(post)).Content : undefined })));
+---
+{rows.length === 0 ? <p class="muted">暂无内容。</p> : <ul class="post-list">
+  {rows.map(({ post, Body }) => {
+    const game = post.data.game ? gameNames.get(post.data.game.id) : undefined;
+    return <li data-post-entry data-name={post.data.title + ' ' + (game ?? '')} data-tags={JSON.stringify(post.data.tags)}>
+      <div class="post-line"><a href={postHref(post.id)}>{post.data.title}</a><time datetime={post.data.date}>{post.data.date}</time></div>
+      {(game || showType || post.data.artist) && <p class="muted">{[game, showType && postLabels[post.data.type], post.data.artist].filter(Boolean).join(' · ')}</p>}
+      {Body && <div class="article prose dark:prose-invert"><Body /></div>}
+      {post.data.link && <a class="pill" href={post.data.link} target="_blank" rel="noopener noreferrer">打开链接 ↗</a>}
+      <Tags tags={post.data.tags} />
+    </li>;
+  })}
+</ul>}
+<style>
+.post-list{list-style:none;padding:0;margin:0}.post-list li[data-post-entry]{border-bottom:1px solid var(--line-divider);padding:.7rem 0}.post-list li:last-child{border:0}.post-line{display:flex;justify-content:space-between;gap:1rem}.post-line a{font-weight:650}.post-line time{color:var(--muted);font-size:.85rem;white-space:nowrap}
+</style>

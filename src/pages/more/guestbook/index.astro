@@ -1,0 +1,7 @@
+---
+import SummerLayout from '../../../layouts/SummerLayout.astro';
+import { site } from '../../../config/site';
+---
+<SummerLayout title="留言板" indexable={false}><section class="card"><h1 class="section-title">留言板</h1><p>留言功能暂未开放。</p>
+{site.contacts.length > 0 && <ul class="pill-row">{site.contacts.map(contact => <li><a href={contact.url} class="pill">{contact.label} ↗</a></li>)}</ul>}
+</section></SummerLayout>

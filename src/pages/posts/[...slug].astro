@@ -1,0 +1,29 @@
+---
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import Tags from '../../components/summer/Tags.astro';
+import RelatedLinks from '../../components/summer/RelatedLinks.astro';
+import { getPosts, today } from '../../lib/content';
+import { gameHref, projectHref } from '../../lib/paths';
+import { postLabels } from '../../lib/post-types';
+export async function getStaticPaths() { return (await getPosts()).map(post => ({ params:{slug:post.id},props:{post} })); }
+const { post } = Astro.props as { post: CollectionEntry<'posts'> };
+const { data } = post;
+const { Content } = await render(post);
+const game = data.game ? await getEntry(data.game) : undefined;
+const projects = (await Promise.all(data.relatedProjects.map(item => getEntry(item)))).flatMap(project => project && project.data.date <= today() ? [{title:project.data.title,url:projectHref(project.id)}] : []);
+---
+<SummerLayout title={data.title} kind={postLabels[data.type]}>
+  <article class="card">
+    <h1 class="section-title">{data.title}</h1>
+    <p class="muted">{postLabels[data.type]} · <time datetime={data.date}>{data.date}</time>{data.artist && ' · ' + data.artist}</p>
+    {game && game.data.date <= today() && <a class="pill" href={gameHref(game.id)}>{game.data.title}</a>}
+    <Tags tags={data.tags} />
+    {data.description && <p>{data.description}</p>}
+    {data.cover && <Image src={data.cover} alt={data.title + '的封面'} width={1120} class="my-4 w-full rounded-xl" />}
+    <div class="article prose dark:prose-invert my-4 max-w-none"><Content /></div>
+    {data.link && <a class="pill" href={data.link} target="_blank" rel="noopener noreferrer">打开链接 ↗</a>}
+    <RelatedLinks links={projects} />
+  </article>
+</SummerLayout>

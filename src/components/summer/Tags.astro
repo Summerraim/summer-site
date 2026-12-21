@@ -1,0 +1,4 @@
+---
+const { tags = [] } = Astro.props as { tags?: string[] };
+---
+{tags.length > 0 && <ul class="pill-row" aria-label="标签">{tags.map(tag => <li class="pill">{tag}</li>)}</ul>}

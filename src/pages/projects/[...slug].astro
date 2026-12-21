@@ -1,0 +1,26 @@
+---
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import SummerLayout from '../../layouts/SummerLayout.astro';
+import Tags from '../../components/summer/Tags.astro';
+import RelatedLinks from '../../components/summer/RelatedLinks.astro';
+import { getProjects, today } from '../../lib/content';
+import { href, postHref } from '../../lib/paths';
+import { timeline } from '../../data/timeline';
+export async function getStaticPaths() { return (await getProjects()).map(project => ({ params: { slug: project.id }, props: { project } })); }
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { data } = project;
+const { Content } = await render(project);
+const related = (await Promise.all(data.relatedPosts.map(item => getEntry(item)))).flatMap(post => post && post.data.date <= today() ? [{ title: post.data.title, url: postHref(post.id) }] : []);
+const milestones = data.relatedTimeline.flatMap(id => { const item = timeline.find(event => event.id === id); return item ? [{ title: item.title, url: href('/timeline/#' + encodeURIComponent(id)) }] : []; });
+const external = [{title:'演示视频',url:data.videoUrl},{title:'试玩 Demo',url:data.demoUrl},{title:'项目源码',url:data.sourceUrl}];
+---
+<SummerLayout title={data.title} kind="项目">
+  <article class="card">
+    <h1 class="section-title">{data.title}</h1><p>{data.description}</p><p class="muted">我的职责：{data.role}</p><Tags tags={data.tags} />
+    <Image src={data.cover} alt={data.title + '的封面'} width={1120} class="my-4 w-full rounded-xl" />
+    <div class="flex flex-wrap gap-2">{external.map(link => link.url && <a class="pill" href={link.url} target="_blank" rel="noopener noreferrer">{link.title} ↗</a>)}</div>
+    <div class="article prose dark:prose-invert mt-4 max-w-none"><Content /></div>
+    <RelatedLinks links={[...related, ...milestones]} />
+  </article>
+</SummerLayout>
