@@ -1,36 +1,57 @@
 ---
+// Ported from Mizuki's Navbar.astro (14da426); the site supplies its own links.
+import '../../styles/mizuki-navbar.css';
 import { navigation, site } from '../../config/site';
 import { href } from '../../lib/paths';
+import DropdownMenu from './MizukiDropdownMenu.astro';
+import NavIcon from './MizukiNavIcon.astro';
 import Search from './Search.svelte';
 import ThemeToggle from './ThemeToggle.astro';
-const { home = false } = Astro.props;
+const isHomePage = Astro.url.pathname === href('/');
 ---
-<nav class="site-nav" aria-label="主导航" data-pagefind-ignore>
-  <a class="brand" href={href('/')}>{site.name}</a>
-  <div class="menu">
-    {navigation.map(item => item.children ? (
-      <details name="site-menu">
-        <summary>{item.label} <span aria-hidden="true">⌄</span></summary>
-        <ul class="submenu">{item.children.map(child => <li><a href={href(child.path)} aria-current={Astro.url.pathname === href(child.path) ? 'page' : undefined}>{child.label}</a></li>)}</ul>
+<nav id="navbar" class="z-50 group relative" aria-label="主导航" data-pagefind-ignore data-transparent-mode="semifull" data-is-home={String(isHomePage)}>
+  <div class="!overflow-visible max-w-[var(--layout-page-width)] h-[4.5rem] mx-auto flex items-center justify-between px-4">
+    <a href={href('/')} class="btn-plain scale-animation rounded-lg h-[2.5rem] md:h-[3.25rem] md:[.enable-banner_&]:h-[2.5rem] md:[.enable-banner_&]:group-[.scrolled]:h-[3.25rem] px-5 font-bold active:scale-95 shrink-0 transition-all duration-300">
+      <div class="flex flex-row items-center text-md">
+        <img src={href('/assets/home/home.webp')} alt="" class="h-[1.75rem] w-[1.75rem] mr-2 object-contain" />
+        <span class="dark:text-white text-black">{site.name}</span>
+      </div>
+    </a>
+    <div id="navbar-links-container" class="hidden md:flex items-center space-x-1 transition-opacity duration-300">
+      {navigation.map(item => <DropdownMenu item={item} />)}
+    </div>
+    <div class="flex items-center gap-1" data-nav-tools>
+      <div id="search-container"><Search client:load indexUrl={href('/pagefind/pagefind.js')} /></div>
+      <ThemeToggle />
+      <details class="md:hidden relative">
+        <summary class="btn-plain scale-animation rounded-lg h-11 w-11 list-none" aria-label="打开导航"><NavIcon name="unfold-more" class="text-[1.25rem]" /></summary>
+        <ul class="dropdown-content absolute right-0 top-full min-w-48 rounded-xl bg-(--float-panel-bg) p-3 shadow-xl">
+          {navigation.map(item => <li>{item.children ? <><span class="font-bold">{item.label}</span><ul class="pl-3">{item.children.map(child => <li><a href={href(child.path)}>{child.label}</a></li>)}</ul></> : <a href={href(item.path!)}>{item.label}</a>}</li>)}
+        </ul>
       </details>
-    ) : <a href={href(item.path)} aria-current={Astro.url.pathname === href(item.path) ? 'page' : undefined}>{item.label}</a>)}
+    </div>
   </div>
-  {home && <Search client:load indexUrl={href('/pagefind/pagefind.js')} />}
-  <ThemeToggle />
 </nav>
 <script>
-  const nav = document.querySelector('.site-nav');
-  const close = () => nav?.querySelectorAll('details[open]').forEach(item => item.removeAttribute('open'));
-  document.addEventListener('click', event => { if (event.target instanceof Node && !nav?.contains(event.target)) close(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') { nav?.querySelector<HTMLElement>('details[open] summary')?.focus(); close(); } });
+  const navbar = document.getElementById('navbar');
+  if (navbar) {
+    // Match Mizuki: inner pages are scrolled; the homepage switches after 50px.
+    const updateScroll = () => navbar.classList.toggle('scrolled', navbar.dataset.isHome !== 'true' || window.scrollY > 50);
+    const updateRoute = () => {
+      navbar.dataset.isHome = String(location.pathname === import.meta.env.BASE_URL);
+      updateScroll();
+      for (const link of navbar.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    updateRoute();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    document.addEventListener('astro:page-load', updateRoute);
+    document.addEventListener('astro:before-swap', () => {
+      navbar.querySelectorAll('details[open]').forEach(menu => menu.removeAttribute('open'));
+      navbar.querySelectorAll('[data-dropdown-trigger]').forEach(trigger => trigger.setAttribute('aria-expanded', 'false'));
+      if (navbar.contains(document.activeElement) && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+  }
 </script>
-<style>
-  .site-nav{display:flex;align-items:center;gap:.65rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--card-bg) 90%,transparent);border-radius:0 0 var(--radius-large) var(--radius-large);box-shadow:0 8px 24px #18273b20;backdrop-filter:blur(14px);position:relative;z-index:5}
-  .brand{font-size:1.15rem;font-weight:800;color:var(--btn-content);margin-right:auto}
-  .menu{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
-  .menu a,summary{display:block;white-space:nowrap;padding:.48rem .6rem;border-radius:.6rem;cursor:pointer}
-  .menu a:hover,summary:hover,.menu a[aria-current]{background:var(--btn-regular-bg);color:var(--btn-content)}
-  details{position:relative} summary{list-style:none} summary::-webkit-details-marker{display:none}
-  .submenu{position:absolute;top:100%;left:0;min-width:9rem;margin:.35rem 0 0;padding:.45rem;list-style:none;background:var(--card-bg);border-radius:.8rem;box-shadow:0 6px 20px #17243a2a;z-index:6}
-  @media(max-width:760px){.site-nav{flex-wrap:wrap}.menu{order:1;width:100%}}
-</style>

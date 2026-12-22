@@ -1,0 +1,8 @@
+---
+// Mizuki SidebarColumn.astro (14da426) top widget stack; slots replace its widget manager.
+interface Props { id: string; class?: string }
+const { id: containerId, class: rootClass = '' } = Astro.props;
+---
+<aside id={containerId} class:list={[rootClass, 'sidebar-column-root w-full']} data-pagefind-ignore>
+  <div class="flex flex-col w-full gap-4 mb-4"><slot /></div>
+</aside>

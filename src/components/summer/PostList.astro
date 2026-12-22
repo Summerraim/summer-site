@@ -3,19 +3,31 @@ import { render, type CollectionEntry } from 'astro:content';
 import { postHref } from '../../lib/paths';
 import { postLabels } from '../../lib/post-types';
 import Tags from './Tags.astro';
-interface Props { posts: CollectionEntry<'posts'>[]; gameNames?: Map<string, string>; showType?: boolean; inlineTypes?: string[]; }
-const { posts, gameNames = new Map(), showType = false, inlineTypes = [] } = Astro.props;
+import MizukiMarkdown from './MizukiMarkdown.astro';
+import MizukiPostCard from './MizukiPostCard.astro';
+interface Props { posts: CollectionEntry<'posts'>[]; gameNames?: Map<string, string>; showType?: boolean; inlineTypes?: string[]; compact?: boolean; }
+const { posts, gameNames = new Map(), showType = false, inlineTypes = [], compact = false } = Astro.props;
 const rows = await Promise.all(posts.map(async post => ({ post, Body: inlineTypes.includes(post.data.type) ? (await render(post)).Content : undefined })));
 ---
-{rows.length === 0 ? <p class="muted">暂无内容。</p> : <ul class="post-list">
+{rows.length === 0 ? <p class="muted">暂无内容。</p> : <ul class:list={[compact ? "post-list" : "flex flex-col gap-4"]}>
   {rows.map(({ post, Body }) => {
     const game = post.data.game ? gameNames.get(post.data.game.id) : undefined;
-    return <li data-post-entry data-name={post.data.title + ' ' + (game ?? '')} data-tags={JSON.stringify(post.data.tags)}>
-      <div class="post-line"><a href={postHref(post.id)}>{post.data.title}</a><time datetime={post.data.date}>{post.data.date}</time></div>
+    const details = <>
+      <time class="muted text-sm" datetime={post.data.date}>{post.data.date}</time>
       {(game || showType || post.data.artist) && <p class="muted">{[game, showType && postLabels[post.data.type], post.data.artist].filter(Boolean).join(' · ')}</p>}
-      {Body && <div class="article prose dark:prose-invert"><Body /></div>}
+      {post.data.description && <p>{post.data.description}</p>}
+      {Body && <MizukiMarkdown><Body /></MizukiMarkdown>}
       {post.data.link && <a class="pill" href={post.data.link} target="_blank" rel="noopener noreferrer">打开链接 ↗</a>}
       <Tags tags={post.data.tags} />
+    </>;
+    return <li data-post-entry data-name={post.data.title + ' ' + (game ?? '')} data-tags={JSON.stringify(post.data.tags)}>
+      {!compact ? <MizukiPostCard title={post.data.title} url={postHref(post.id)} cover={post.data.cover}>{details}</MizukiPostCard> : <>
+      <div class="post-line"><a href={postHref(post.id)}>{post.data.title}</a><time datetime={post.data.date}>{post.data.date}</time></div>
+      {(game || showType || post.data.artist) && <p class="muted">{[game, showType && postLabels[post.data.type], post.data.artist].filter(Boolean).join(' · ')}</p>}
+      {Body && <MizukiMarkdown><Body /></MizukiMarkdown>}
+      {post.data.link && <a class="pill" href={post.data.link} target="_blank" rel="noopener noreferrer">打开链接 ↗</a>}
+      <Tags tags={post.data.tags} />
+      </>}
     </li>;
   })}
 </ul>}

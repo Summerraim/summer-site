@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import MizukiPostCard from '../../components/summer/MizukiPostCard.astro';
 import SummerLayout from '../../layouts/SummerLayout.astro';
 import Tags from '../../components/summer/Tags.astro';
 import { getProjects } from '../../lib/content';
@@ -7,10 +7,12 @@ import { projectHref } from '../../lib/paths';
 const projects = await getProjects();
 ---
 <SummerLayout title="项目" indexable={false}>
-  <section class="card"><h1 class="section-title">项目</h1>
-    {projects.length === 0 ? <p class="muted">暂无项目。</p> : <div class="grid gap-4 md:grid-cols-2">{projects.map(({id, data}) => <article class="overflow-hidden rounded-xl border border-(--line-divider)">
-      <a href={projectHref(id)}><Image src={data.cover} alt={data.title} width={640} class="aspect-video w-full object-cover" /></a>
-      <div class="p-4"><h2 class="font-bold"><a href={projectHref(id)}>{data.title}</a></h2><p>{data.description}</p><p class="muted">我的职责：{data.role}</p><Tags tags={data.tags} /></div>
-    </article>)}</div>}
+  <div class="flex flex-col gap-4">
+  <section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">项目</h1>
+    {projects.length === 0 && <p class="muted">暂无项目。</p>}
   </section>
+  {projects.map(({id, data}) => <MizukiPostCard title={data.title} url={projectHref(id)} cover={data.cover}>
+    <p>{data.description}</p><p class="muted">我的职责：{data.role}</p><Tags tags={data.tags} />
+  </MizukiPostCard>)}
+  </div>
 </SummerLayout>

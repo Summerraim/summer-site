@@ -2,6 +2,7 @@
 import { getEntry, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import SummerLayout from '../../layouts/SummerLayout.astro';
+import MizukiMarkdown from '../../components/summer/MizukiMarkdown.astro';
 import Tags from '../../components/summer/Tags.astro';
 import RelatedLinks from '../../components/summer/RelatedLinks.astro';
 import { getPosts, today } from '../../lib/content';
@@ -15,14 +16,14 @@ const game = data.game ? await getEntry(data.game) : undefined;
 const projects = (await Promise.all(data.relatedProjects.map(item => getEntry(item)))).flatMap(project => project && project.data.date <= today() ? [{title:project.data.title,url:projectHref(project.id)}] : []);
 ---
 <SummerLayout title={data.title} kind={postLabels[data.type]}>
-  <article class="card">
-    <h1 class="section-title">{data.title}</h1>
+  <article class="card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full">
+    <h1 class="transition w-full block font-bold mb-3 text-3xl md:text-[2.25rem]/[2.75rem] text-black/90 dark:text-white/90 md:before:w-1 before:h-5 before:rounded-md before:bg-(--primary) before:absolute before:top-3 before:-left-4.5">{data.title}</h1>
     <p class="muted">{postLabels[data.type]} · <time datetime={data.date}>{data.date}</time>{data.artist && ' · ' + data.artist}</p>
     {game && game.data.date <= today() && <a class="pill" href={gameHref(game.id)}>{game.data.title}</a>}
     <Tags tags={data.tags} />
     {data.description && <p>{data.description}</p>}
     {data.cover && <Image src={data.cover} alt={data.title + '的封面'} width={1120} class="my-4 w-full rounded-xl" />}
-    <div class="article prose dark:prose-invert my-4 max-w-none"><Content /></div>
+    <MizukiMarkdown class="my-4"><Content /></MizukiMarkdown>
     {data.link && <a class="pill" href={data.link} target="_blank" rel="noopener noreferrer">打开链接 ↗</a>}
     <RelatedLinks links={projects} />
   </article>

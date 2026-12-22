@@ -1,7 +1,32 @@
 ---
-const { title, id } = Astro.props;
+// The homepage uses the coverless variant of Mizuki PostCard (14da426).
+// The content slot keeps the existing project carousel, lists, and empty states.
+interface Props { title: string; id: string; href?: string; linkLabel?: string }
+const { title, id, href, linkLabel = title } = Astro.props;
 ---
-<section class="card" id={id}>
-  <h2 class="section-title">{title}</h2>
-  <slot />
+<section id={id} class="card-base flex flex-col-reverse md:flex-col w-full rounded-(--radius-large) overflow-hidden relative">
+  <div class:list={['pl-6 md:pl-9 pr-6 md:pr-2 pt-6 md:pt-7 pb-6 relative', href ? 'w-full md:w-[calc(100%-3.25rem-0.75rem)]' : 'w-full md:pr-9']}>
+    <h2 class="transition group w-full block font-bold mb-3 text-3xl text-90
+        hover:text-(--primary) dark:hover:text-(--primary)
+        active:text-(--title-active) dark:active:text-(--title-active)
+        before:w-1 before:h-5 before:rounded-md before:bg-(--primary)
+        before:absolute
+        before:top-8.75 before:left-4.5 before:hidden md:before:block">
+      {href ? <a href={href}>{title}</a> : title}
+    </h2>
+    <slot />
+    {href && <a class="pill mt-3 md:hidden" href={href}>{linkLabel} &rarr;</a>}
+  </div>
+  {href && (
+    <a href={href} aria-label={linkLabel} class="hidden! md:flex! btn-regular w-13
+         absolute right-3 top-3 bottom-3 rounded-xl bg-(--enter-btn-bg)
+         hover:bg-(--enter-btn-bg-hover) active:bg-(--enter-btn-bg-active) active:scale-95">
+      <svg class="mx-auto transition text-(--primary)" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+    </a>
+  )}
 </section>
+<style>
+  .text-90 { color: var(--text); }
+  .text-90:has(a:hover) { color: var(--primary); }
+  .btn-regular { display: flex; align-items: center; justify-content: center; }
+</style>

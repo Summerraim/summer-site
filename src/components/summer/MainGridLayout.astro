@@ -1,0 +1,64 @@
+---
+// Mizuki MainGridLayout.astro (14da426), with the widget slots bound to Summer's content.
+import '../../styles/mizuki-home.css';
+import Nav from './Nav.astro';
+import Banner from './MizukiBanner.astro';
+import SidebarColumn from './MizukiSidebarColumn.astro';
+import Sidebar from './Sidebar.astro';
+import ContentStats from './ContentStats.astro';
+import { activityFor, getGames, getPosts, getProjects } from '../../lib/content';
+
+interface Props { title: string; kind: string; indexable: boolean }
+const { title, kind, indexable } = Astro.props;
+const [projects, games, posts] = await Promise.all([getProjects(), getGames(), getPosts()]);
+const breakdowns = posts.filter(post => post.data.type === 'breakdown');
+const activityCount = activityFor(projects, games, posts)
+  .reduce((total, { counts }) => total + counts.reduce((sum, [, count]) => sum + count, 0), 0);
+---
+<div class="enable-banner mizuki-home">
+	<div
+		id="top-row"
+		class="z-50 pointer-events-none relative transition-all duration-700 max-w-(--layout-page-width) px-0 md:px-4 mx-auto"
+
+	>
+		<div
+			id="navbar-wrapper"
+			class="pointer-events-auto sticky top-0 transition-all"
+		>
+			<Nav />
+		</div>
+	</div>
+
+  <Banner />
+	<!-- Main content -->
+	<div
+		class="home-main w-full z-30 pointer-events-none"
+	>
+		<!-- The pointer-events-none here prevent blocking the click event of the TOC -->
+		<div class="relative max-w-(--layout-page-width) mx-auto pointer-events-auto">
+			<div
+				id="main-grid"
+				class="grid grid-cols-1 md:grid-cols-[var(--layout-sidebar-width)_minmax(0,1fr)] lg:grid-cols-[var(--layout-sidebar-width)_minmax(0,1fr)_var(--layout-sidebar-width)] w-full grid-rows-none md:grid-rows-[auto] mx-auto gap-4 px-2 md:px-4"
+				data-layout-mode="list"
+				data-layout-variant="home"
+			>
+      <SidebarColumn id="sidebar" class="md:col-start-1 md:row-start-1 md:max-w-(--layout-sidebar-width)"><Sidebar {activityCount} /></SidebarColumn>
+				<main
+					id="swup-container"
+					data-pagefind-body={indexable ? '' : undefined}
+					class="overflow-hidden min-w-0 w-full md:col-start-2 md:col-end-3 row-start-1 row-end-2"
+				>
+					<div
+						id="content-wrapper"
+						class="home-content"
+					>
+						<span hidden data-pagefind-meta="title[data-title], type[data-kind]" data-title={title} data-kind={kind}></span>
+						<slot />
+					</div>
+				</main>
+
+      <SidebarColumn id="right-sidebar" class="md:col-start-1 lg:col-start-3 lg:row-start-1 md:max-w-(--layout-sidebar-width)"><ContentStats projects={projects.length} posts={posts.length} breakdowns={breakdowns.length} /></SidebarColumn>
+    </div>
+  </div>
+</div>
+</div>

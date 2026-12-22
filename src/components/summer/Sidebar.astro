@@ -1,20 +1,16 @@
 ---
-import Section from './Section.astro';
-import { site } from '../../config/site';
+import WidgetLayout from './MizukiWidgetLayout.astro';
+import Profile from './MizukiProfile.astro';
+interface Props { activityCount: number }
 import { availableTags } from '../../config/tags';
 import { href } from '../../lib/paths';
 import { sidebarTags, currentWork } from '../../data/home';
-const { projects, posts, breakdowns, activityCount } = Astro.props;
+const { activityCount } = Astro.props;
 const tags = [...new Set(sidebarTags)].filter(tag => availableTags.some(known => known === tag));
 ---
-<section class="card profile">
-  {site.avatar ? <img class="avatar" src={href(site.avatar)} alt="" /> : <span class="avatar initial" aria-hidden="true">S</span>}
-  <h2 class="section-title">{site.name}</h2><p class="muted">{site.subtitle}</p><a class="pill" href={href('/about/')}>关于我</a>
-</section>
-<Section title="标签">
+<Profile />
+<WidgetLayout id="sidebar-tags" name="标签">
   {tags.length ? <ul class="pill-row">{tags.map(tag => <li><a class="pill" href={href('/game-breakdown/articles/?tag=' + encodeURIComponent(tag))}>{tag}</a></li>)}</ul> : <p class="muted">暂无标签。</p>}
-</Section>
-<Section title="正在进行"><a class="muted" href="#in-progress">{currentWork.length ? currentWork.slice(0, 3).map(item => item.title + ' · ' + item.status).join('、') : '暂无记录。'}</a></Section>
-<Section title="最近动态"><a class="muted" href="#recent-activity">{activityCount ? '最近七天发布 ' + activityCount + ' 项' : '最近七天暂无更新'}</a></Section>
-<Section title="站点统计"><dl><div><dt>项目</dt><dd>{projects}</dd></div><div><dt>文章</dt><dd>{posts}</dd></div><div><dt>游戏拆解</dt><dd>{breakdowns}</dd></div></dl></Section>
-<style>.profile{text-align:center}.avatar{display:grid;place-items:center;width:5rem;height:5rem;margin:0 auto .65rem;border-radius:50%;object-fit:cover}.initial{background:var(--btn-regular-bg);color:var(--btn-content);font-size:2rem;font-weight:bold}.profile .section-title{margin-bottom:.1rem}.profile .pill{margin-top:.5rem}dl div{display:flex;justify-content:space-between}</style>
+</WidgetLayout>
+<WidgetLayout id="sidebar-current" name="正在进行"><a class="muted" href={href('/#in-progress')}>{currentWork.length ? currentWork.slice(0, 3).map(item => item.title + ' · ' + item.status).join('、') : '暂无记录。'}</a></WidgetLayout>
+<WidgetLayout id="sidebar-activity" name="最近动态"><a class="muted" href={href('/#recent-activity')}>{activityCount ? '最近七天发布 ' + activityCount + ' 项' : '最近七天暂无更新'}</a></WidgetLayout>

@@ -1,0 +1,18 @@
+---
+import WidgetLayout from './MizukiWidgetLayout.astro';
+interface Props { projects: number; posts: number; breakdowns: number }
+const { projects, posts, breakdowns } = Astro.props;
+const stats = [
+  { id: 'projects', label: '项目', count: projects },
+  { id: 'posts', label: '文章', count: posts },
+  { id: 'breakdowns', label: '游戏拆解', count: breakdowns },
+];
+---
+<WidgetLayout id="site-stats" name="内容统计">
+  <dl class="flex flex-col gap-1">
+    {stats.map(stat => <div class="flex items-center justify-between gap-3 px-2 py-2" data-content-stat={stat.id}>
+      <dt class="text-sm font-medium text-neutral-700 dark:text-neutral-300">{stat.label}</dt>
+      <dd class="font-bold text-neutral-900 dark:text-neutral-100">{stat.count}</dd>
+    </div>)}
+  </dl>
+</WidgetLayout>

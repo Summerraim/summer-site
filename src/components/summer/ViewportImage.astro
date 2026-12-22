@@ -1,0 +1,20 @@
+---
+// Adapter for the same ViewportImage interface; the theme wallpapers are local public assets.
+interface Props {
+  id?: string;
+  src: string;
+  media: string;
+  alt?: string;
+  class?: string;
+  position?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  widths?: number[];
+  sizes?: string;
+}
+const { id, src, media, alt = '', class: className, position = 'center', loading = 'lazy', fetchpriority, sizes } = Astro.props;
+---
+<picture id={id} class="block w-full h-full">
+  <source media={media} srcset={src} sizes={sizes} />
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt={alt} class={className} style={`object-position: ${position}`} loading={loading} decoding="async" fetchpriority={fetchpriority} />
+</picture>

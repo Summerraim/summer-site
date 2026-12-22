@@ -12,32 +12,16 @@ const gameNames = new Map(games.map(game => [game.id, game.data.title]));
 const tags = availableTags.filter(tag => posts.some(post => post.data.tags.includes(tag)));
 ---
 <SummerLayout title={title} indexable={false}>
-  <section class="card"><h1 class="section-title">{title}</h1>
+  <div class="flex flex-col gap-4">
+  <section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">{title}</h1>
     {filter && <form data-breakdown-filter role="search" class="filters">
       <label>名称 <input name="title" placeholder="文章标题或游戏名" /></label>
       <label>标签 <select name="tag"><option value="">全部标签</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>
     </form>}
-    <PostList posts={posts} gameNames={gameNames} showType={showType} inlineTypes={inlineTypes} />
     {filter && <p hidden data-no-matches role="status">没有符合条件的文章。</p>}
+    {!posts.length && <p class="muted">暂无内容。</p>}
   </section>
+  {posts.length > 0 && <PostList posts={posts} gameNames={gameNames} showType={showType} inlineTypes={inlineTypes} />}
+  </div>
 </SummerLayout>
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-breakdown-filter]');
-  if (form) {
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-post-entry]')];
-    const feedback = document.querySelector<HTMLElement>('[data-no-matches]');
-    const sync = () => {
-      const data = new FormData(form);
-      const name = String(data.get('title') ?? '').trim().toLowerCase();
-      const tag = String(data.get('tag') ?? '');
-      for (const row of rows) row.hidden = !(row.dataset.name?.toLowerCase().includes(name) && (!tag || (JSON.parse(row.dataset.tags ?? '[]') as string[]).includes(tag)));
-      if (feedback) feedback.hidden = rows.length === 0 || rows.some(row => !row.hidden);
-    };
-    const input = form.elements.namedItem('tag');
-    if (input instanceof HTMLSelectElement) input.value = new URLSearchParams(location.search).get('tag') ?? '';
-    form.addEventListener('submit', event => { event.preventDefault(); sync(); });
-    form.addEventListener('input', sync);
-    sync();
-  }
-</script>
 <style>.filters{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}.filters :is(input,select){border:1px solid var(--line-divider);padding:.35rem .65rem;border-radius:.5rem;background:var(--page-bg)}</style>

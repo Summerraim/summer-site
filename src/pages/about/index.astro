@@ -1,12 +1,19 @@
 ---
 import SummerLayout from '../../layouts/SummerLayout.astro';
+import MizukiMarkdown from '../../components/summer/MizukiMarkdown.astro';
+import MizukiPageHeader from '../../components/summer/MizukiPageHeader.astro';
 import { Content, rawContent } from '../../data/about.md';
 import { site } from '../../config/site';
 import { currentWork } from '../../data/home';
 ---
 <SummerLayout title="关于我" kind="关于我" indexable={Boolean(rawContent().trim())}>
-  <div class="stack"><article class="card"><h1 class="section-title">关于我</h1>{rawContent().trim() ? <div class="article prose dark:prose-invert max-w-none"><Content /></div> : <p class="muted">暂无内容。</p>}</article>
-  <section class="card"><h2 class="section-title">近况</h2>{currentWork.length ? <ul>{currentWork.map(item => <li>{item.title} · {item.status}</li>)}</ul> : <p class="muted">暂无记录。</p>}</section>
-  <section class="card"><h2 class="section-title">交流与合作</h2>{site.contacts.length ? <ul class="pill-row">{site.contacts.map(contact => <li><a class="pill" href={contact.url}>{contact.label} ↗</a></li>)}</ul> : <p class="muted">暂无公开联系方式。</p>}</section>
+  <div class="stack"><div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+    <article class="card-base z-10 px-9 py-6 relative w-full">
+      <MizukiPageHeader title="关于我" />
+      <MizukiMarkdown class="mt-2">{rawContent().trim() ? <Content /> : <p class="muted">暂无内容。</p>}</MizukiMarkdown>
+    </article>
+  </div>
+  <section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h2 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">近况</h2>{currentWork.length ? <ul>{currentWork.map(item => <li>{item.title} · {item.status}</li>)}</ul> : <p class="muted">暂无记录。</p>}</section>
+  <section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h2 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">交流与合作</h2>{site.contacts.length ? <ul class="pill-row">{site.contacts.map(contact => <li><a class="pill" href={contact.url}>{contact.label} ↗</a></li>)}</ul> : <p class="muted">暂无公开联系方式。</p>}</section>
   </div>
 </SummerLayout>

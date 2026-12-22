@@ -1,0 +1,45 @@
+/* Mizuki banner and grid dimensions (14da426). */
+.mizuki-home {
+  /* Mizuki PAGE_WIDTH and desktop sidebar dimensions. */
+  --layout-page-width: 90rem;
+  --layout-sidebar-width: 17.5rem;
+  --banner-height-home: 65vh;
+}
+.mizuki-home #banner-wrapper { top: 0; height: var(--banner-height-home); }
+.mizuki-home #top-row { height: var(--banner-height-home); }
+.mizuki-home .home-main { position: relative; }
+.mizuki-home .banner-text-overlay { padding: 2rem; pointer-events: none; }
+.mizuki-home #header-waves { pointer-events: none; isolation: isolate; contain: none; margin-bottom: -1px; }
+.mizuki-home #header-waves svg { width: 100%; height: 100%; display: block; }
+@media (width >= 1280px) {
+  .mizuki-home .home-main { margin-top: 0; }
+}
+.mizuki-home .waves > .parallax use {
+animation: wave 25s cubic-bezier(0.5, 0.5, 0.45, 0.5) infinite;
+transform: translateZ(0);
+will-change: transform;
+backface-visibility: hidden;
+}
+@keyframes wave {
+	0% {
+		transform: translate3d(-90px, 0, 0);
+	}
+	100% {
+		transform: translate3d(85px, 0, 0);
+	}
+}
+@media (width < 480px) {
+  .mizuki-home { --banner-height-home: max(70vh, 450px); }
+  .mizuki-home #header-waves { height: 8vh !important; min-height: 60px !important; max-height: 80px !important; }
+}
+@media (480px <= width < 768px) {
+  .mizuki-home { --banner-height-home: max(75vh, 500px); }
+  .mizuki-home #header-waves { height: 10vh !important; min-height: 70px !important; max-height: 100px !important; }
+}
+@media (768px <= width < 1280px) {
+  .mizuki-home { --banner-height-home: max(70vh, 500px); }
+  .mizuki-home #header-waves { height: 12vh !important; min-height: 80px !important; max-height: 120px !important; }
+}@media (prefers-reduced-motion: reduce) {
+  .mizuki-home .banner-title, .mizuki-home .banner-subtitle, .mizuki-home .parallax use, .mizuki-home .banner-kb { animation: none !important; }
+}
+.card-base { border-radius: var(--radius-large); overflow: hidden; background: var(--card-bg); }

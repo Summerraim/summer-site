@@ -1,0 +1,42 @@
+---
+import { href } from '../../lib/paths';
+---
+<iframe title="Mizuki 小猫" class="mascot" data-mizuki-mascot src={href('/pio/live2d-host.html')} data-model={href('/pio/models/NOIR/noir.model3.json')} loading="lazy"></iframe>
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('[data-mizuki-mascot]');
+  if (frame) {
+    const desktop = matchMedia('(min-width: 769px)');
+    const root = document.documentElement;
+    const syncTheme = () => {
+      const mascotRoot = frame.contentDocument?.documentElement;
+      if (mascotRoot) mascotRoot.style.colorScheme = root.classList.contains('dark') ? 'dark' : 'light';
+    };
+    // Match the iframe's color scheme to the page to avoid an opaque canvas behind the model.
+    const themeObserver = new MutationObserver(syncTheme);
+    themeObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+    const initialize = () => {
+      syncTheme();
+      if (!desktop.matches) return;
+      frame.contentWindow?.postMessage({ type: 'l2d-init', config: {
+        model: { path: frame.dataset.model }, size: 280, position: 'bottom-left',
+        transitionDuration: 400, transitionType: 'slide', _hideAbout: true,
+      } }, location.origin);
+    };
+    window.addEventListener('message', event => {
+      if (event.origin === location.origin && event.source === frame.contentWindow && event.data?.type === 'l2d-loaded') {
+        const height = Number(event.data.contentHeight);
+        if (Number.isFinite(height) && height > 0) frame.style.height = Math.min(height, 460) + 'px';
+        frame.dataset.ready = 'true';
+      }
+    });
+    frame.addEventListener('load', initialize);
+    desktop.addEventListener('change', initialize);
+    if (frame.contentDocument?.URL !== 'about:blank' && frame.contentDocument?.readyState === 'complete') initialize();
+  }
+</script>
+<style>
+  .mascot { position: fixed; bottom: 0; left: 0; z-index: 999; width: 280px; height: 300px; border: 0; opacity: 0; pointer-events: none; }
+  .mascot[data-ready] { opacity: 1; pointer-events: auto; }
+  @media (max-width: 768px) { .mascot { display: none; } }
+</style>

@@ -2,6 +2,6 @@
 import SummerLayout from '../../../layouts/SummerLayout.astro';
 import { site } from '../../../config/site';
 ---
-<SummerLayout title="留言板" indexable={false}><section class="card"><h1 class="section-title">留言板</h1><p>留言功能暂未开放。</p>
+<SummerLayout title="留言板" indexable={false}><section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">留言板</h1><p>留言功能暂未开放。</p>
 {site.contacts.length > 0 && <ul class="pill-row">{site.contacts.map(contact => <li><a href={contact.url} class="pill">{contact.label} ↗</a></li>)}</ul>}
 </section></SummerLayout>

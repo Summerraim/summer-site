@@ -1,0 +1,7 @@
+---
+import { icons } from './mizuki-nav-icons';
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props;
+const body = icons[name];
+---
+{body && <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" class={className} set:html={body} />}

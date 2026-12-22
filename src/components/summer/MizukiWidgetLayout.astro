@@ -1,0 +1,28 @@
+---
+// Mizuki WidgetLayout.astro (14da426), uncollapsed variant.
+interface Props { id: string; name: string }
+const { id, name } = Astro.props;
+---
+<widget-layout
+	data-id={id}
+	class="block pb-4 card-base"
+>
+	{
+		name && (
+			<div
+				class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2 flex items-center
+        before:w-1 before:h-4 before:rounded-md before:bg-(--primary)
+        before:absolute before:-left-4 before:top-[5.5px]"
+			>
+				{name}
+				<slot name="title-icon" />
+			</div>
+		)
+	}
+	<div
+		id={id}
+		class="collapse-wrapper px-4 overflow-hidden"
+	>
+		<slot />
+	</div>
+</widget-layout>

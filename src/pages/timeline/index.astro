@@ -12,7 +12,7 @@ for (const item of [...timeline].sort((a,b) => b.date.localeCompare(a.date))) {
 }
 ---
 <SummerLayout title="时间线" kind="时间线" indexable={timeline.length > 0}>
-  <section class="card"><h1 class="section-title">时间线</h1>
+  <section class="card-base z-10 px-6 sm:px-9 py-6 relative w-full"><h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative before:w-1 before:h-8 before:rounded-md before:bg-(--primary) before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">时间线</h1>
     {timeline.length === 0 && <p class="muted">暂无时间线记录。</p>}
     {[...groups].map(([month, items]) => <section class="mb-5"><h2 class="font-bold mb-2">{month.slice(0,4)} 年 {Number(month.slice(5))} 月</h2><ol class="grid gap-3 border-l-2 border-(--primary) pl-4">{items.map(item => {
       const link = item.link && links[item.link.kind].has(item.link.id) ? (item.link.kind === 'project' ? projectHref : postHref)(item.link.id) : undefined;
