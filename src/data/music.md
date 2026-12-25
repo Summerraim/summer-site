@@ -1,5 +1,17 @@
 ---
 tracks:
+  - title: だから僕は音楽を辞めた (所以我放弃了音乐)
+    date: '2026-12-24'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV1Qb411g7bY
+    description: 2025年度最爱，9分
+    
+  - title: 心做し
+    date: '2026-12-24'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1Vx411z7EL
+    description: 伟大，9分
+
   - title: 妄想感傷代償連盟
     date: '2026-12-24'
     tags: [日语]
@@ -10,25 +22,13 @@ tracks:
     date: '2026-12-24'
     tags: [日语]
     link: https://www.bilibili.com/video/BV1cyQfYzE9h
-    description: 8分
-
-  - title: 春泥棒
-    date: '2026-12-24'
-    tags: [日语]
-    link: https://www.bilibili.com/video/BV17t4y1r7Jq
-    description: 7分
-
-  - title: 最大公約数
-    date: '2026-12-24'
-    tags: [日语]
-    link: https://www.bilibili.com/video/BV1ifikBzExA
-    description: 7分
+    description: 7.5分
 
   - title: Time After Time ～花舞う街で～
     date: '2026-12-24'
     tags: [日语]
     link: https://www.bilibili.com/video/BV14P4y177c2
-    description: 7.5分
+    description: 8分
 
   - title: Your Best Friend
     date: '2026-12-24'
@@ -42,23 +42,35 @@ tracks:
     link: https://www.bilibili.com/video/BV17s411j7se
     description: 7.5分
 
+  - title: 春泥棒
+    date: '2026-12-24'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV17t4y1r7Jq
+    description: 7分
+
+  - title: 最大公約数
+    date: '2026-12-24'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1ifikBzExA
+    description: 7分
+
   - title: 嘘月
     date: '2026-12-24'
-    tags: [日语,夜鹿]
+    tags: [日语, 夜鹿]
     link: https://www.bilibili.com/video/BV1VN4y1k75i
     description: 8分
-
-  - title: だから僕は音楽を辞めた (所以我放弃了音乐)
-    date: '2026-12-24'
+    
+  - title: 彼女は旅に出る
+    date: '2026-12-25'
     tags: [日语]
-    link: https://www.bilibili.com/video/BV1Qb411g7bY
-    description: 2025年度最爱，9分
+    link: https://www.bilibili.com/video/BV1fy4y1B7yQ
+    description: 7.5分
 
-  - title: 心做し
-    date: '2026-12-24'
+  - title: 私じゃなかったんだね
+    date: '2026-12-25'
     tags: [日语]
-    link: https://www.bilibili.com/video/BV1Vx411z7EL
-    description: 伟大，9分
+    link: https://www.bilibili.com/video/BV17s4y1H7QL
+    description: 7分
 
   - title: aLIEz
     date: '2026-12-24'
@@ -72,7 +84,13 @@ tracks:
     link: https://www.bilibili.com/video/BV1fW411K7bM
     description: 一切的遇见，都是最好的安排，7.5分
 
-  - title: Violet Evergarden openning
+  - title: Only My Railgun
+    date: '2026-12-26'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1os411D7be
+    description: 某科学的超电磁炮，很好听，就是有点太激情了，8分
+
+  - title: Sincerely
     date: '2026-12-24'
     tags: [日语]
     link: https://www.bilibili.com/video/BV1Qt411e7KB
@@ -119,30 +137,168 @@ tracks:
     tags: [日语]
     link: https://www.bilibili.com/video/BV1Nk4y1m7Tj
     description: 经典无需多言，8.5分
-    
+        
+  - title: One Last Kiss
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1254y187SE
+    description: 8分
+            
+  - title: Cry For Me
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1EP9qY5EcX
+    description: 我的天啊，9分
+            
+  - title: 願い～あの頃のキミへ
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV15U4y1B7qa
+    description: 8分
+            
+  - title: PLANET
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1k43t6mEdc
+    description: 7.5分
+                
+  - title: 花の塔
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1Dc411f7bp
+    description: 《莉可丽丝》片尾曲，7.5分
+                
+  - title: 僕が死のうと思ったのは（曾经我也想过一了百了）
+    date: '2026-12-25'
+    tags: [日语,中岛美嘉]
+    link: https://www.bilibili.com/video/BV1Pz4y1Y7wo
+    description: 8分
+            
+  - title: Lemon
+    date: '2026-12-25'
+    tags: [日语,米津玄师]
+    link: https://www.bilibili.com/video/BV1tY411B7T9
+    description: 8分
+            
+  - title: 老人と海
+    date: '2026-12-25'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV1LU4y1S7Ni
+    description: 8分
+                
+  - title: Avid
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1Pc411K7ag
+    description: TV动画《86-不存在的战区-》片尾曲，8.5分
+                
+  - title: 空の箱
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1cwpnekEmG
+    description: 7分
+                
+  - title: 恋爱循环
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1wp411o733
+    description: 7.5分
+                
+  - title: LOVE2000
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1iz421q7cd
+    description: 7.5分
+                
+  - title: 紅蓮華
+    date: '2026-12-25'
+    tags: [日语,鬼灭之刃]
+    link: https://www.bilibili.com/video/BV1B54y1X7Ls
+    description: 7.5分
+                
+  - title: Mr. "Broken Heart"
+    date: '2026-12-25'
+    tags: [日语,松下优也]
+    link: https://www.bilibili.com/video/BV1L5hqz4EG5
+    description: 8分
+                
+  - title: RADWIMPS
+    date: '2026-12-25'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1jK42147j9
+    description: 天气之子主题曲，7分
+                
+  - title: LOSER
+    date: '2026-12-25'
+    tags: [日语,米津玄师]
+    link: https://www.bilibili.com/video/BV1Lo4y1F7Fg
+    description: 7.5分
+                
+  - title: IRIS OUT
+    date: '2026-12-25'
+    tags: [日语,米津玄师]
+    link: https://www.bilibili.com/video/BV1uVp1zDEuW
+    description: 电锯人：蕾塞篇，7.5分
+                 
+  - title: 春娇与志明
+    date: '2026-12-25'
+    tags: [流行,粤语]
+    link: https://www.bilibili.com/video/BV1WU411f7hB
+    description: 可惜我不会唱，8.5分
+                  
+  - title: 平凡之路
+    date: '2026-12-26'
+    tags: [流行,朴树]
+    link: https://www.bilibili.com/video/BV1bo4y1A7S9
+    description: 8分
+                      
+  - title: 夜空中最亮的星
+    date: '2026-12-26'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV15R4y1Y7V1
+    description: 8分
+                      
+  - title: 富士山下
+    date: '2026-12-25'
+    tags: [流行,粤语,陈奕迅]
+    link: https://www.bilibili.com/video/BV1n24y1V7a6
+    description: 8分
+                  
+  - title: 雨爱
+    date: '2026-12-25'
+    tags: [流行,杨丞琳]
+    link: https://www.bilibili.com/video/BV118411B7XU
+    description: 7.5分
+
+  - title: 野心
+    date: '2026-12-24'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV16N4y1B7Vb
+    description: 意气风发啊，江南。8分
+                      
+  - title: 愿与愁
+    date: '2026-12-25'
+    tags: [流行,林俊杰]
+    link: https://www.bilibili.com/video/BV1KQu1zmEHJ
+    description: 8分
+
+  - title: 雨过后的风景
+    date: '2026-12-25'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV1CCrzBDEej
+    description: 7.5分
+
   - title: 九万字
     date: '2026-12-24'
     tags: [流行]
     link: https://www.bilibili.com/video/BV1uh4y1E7TQ
     description: 感受，我的痛苦！6.5分
       
-  - title: 如果可以
-    date: '2026-12-24'
-    tags: [流行]
-    link: https://www.bilibili.com/video/BV1us421K7ar
-    description: 6.5分
-      
   - title: 只对你有感觉
     date: '2026-12-24'
     tags: [流行]
     link: https://www.bilibili.com/video/BV1Cw411w7Da
     description: 7分
-      
-  - title: 野心
-    date: '2026-12-24'
-    tags: [流行]
-    link: https://www.bilibili.com/video/BV16N4y1B7Vb
-    description: 意气风发啊，江南。8分
       
   - title: 鹿 be free
     date: '2026-12-24'
@@ -176,7 +332,7 @@ tracks:
           
   - title: 对望
     date: '2026-12-24'
-    tags: [流行]
+    tags: [流行,粤语]
     link: https://www.bilibili.com/video/BV1Ey4y1z7UB
     description: 粤语很有感觉啊，7分
           
@@ -191,6 +347,12 @@ tracks:
     tags: [流行]
     link: https://www.bilibili.com/video/BV1jD4y1o7b3
     description: 6.5分
+          
+  - title: 如果可以
+    date: '2026-12-24'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV1us421K7ar
+    description: 6.5分
               
   - title: 年轮
     date: '2026-12-24'
@@ -201,7 +363,7 @@ tracks:
   - title: MOM
     date: '2026-12-24'
     tags: [流行]
-    link: https://www.bilibili.com/video/BV1of4y1L7Zf
+    link: https://www.bilibili.com/video/BV19h411S7xs
     description: 7分
           
   - title: 时光背面的我
@@ -221,12 +383,42 @@ tracks:
     tags: [流行]
     link: https://www.bilibili.com/video/BV1Rb411A7r4
     description: 7.5分
-              
-  - title: 春娇与志明
+                  
+  - title: 后来
     date: '2026-12-25'
-    tags: [流行]
-    link: https://www.bilibili.com/video/BV1WU411f7hB
-    description: 可惜我不会唱，8.5分
+    tags: [流行,刘若英]
+    link: https://www.bilibili.com/video/BV1HP4y1X7ye
+    description: 8分
+                      
+  - title: 白玫瑰
+    date: '2026-12-25'
+    tags: [流行,粤语,陈奕迅]
+    link: https://www.bilibili.com/video/BV19o4y1j7gj
+    description: 8分
+                      
+  - title: 十年
+    date: '2026-12-25'
+    tags: [流行,陈奕迅]
+    link: https://www.bilibili.com/video/BV1iR4y127wd
+    description: 7.5分
+                          
+  - title: 江南
+    date: '2026-12-25'
+    tags: [流行,林俊杰]
+    link: https://www.bilibili.com/video/BV1Sy4y1R75J
+    description: 8分
+                              
+  - title: 美人鱼
+    date: '2026-12-25'
+    tags: [流行,林俊杰]
+    link: https://www.bilibili.com/video/BV1Uv4y1z727
+    description: 7.5分
+                                  
+  - title: 天外来物
+    date: '2026-12-25'
+    tags: [流行,薛之谦]
+    link: https://www.bilibili.com/video/BV1oV411X7FM
+    description: 7.5分
               
   - title: 罗生门（Follow）
     date: '2026-12-25'
@@ -246,23 +438,11 @@ tracks:
     link: https://www.bilibili.com/video/BV19z4y1E7wZ
     description: 7.5分
               
-  - title: 雨爱
-    date: '2026-12-25'
-    tags: [流行,杨丞琳]
-    link: https://www.bilibili.com/video/BV1of4y1L7Zf
-    description: 7.5分
-              
   - title: 偏爱
     date: '2026-12-25'
     tags: [流行]
-    link: https://www.bilibili.com/video/BV1of4y1L7Zf
+    link: https://www.bilibili.com/video/BV12c411E7Sw
     description: 前奏太夸张了，7.5分
-              
-  - title: 雨过后的风景
-    date: '2026-12-25'
-    tags: [流行]
-    link: https://www.bilibili.com/video/BV1of4y1L7Zf
-    description: 7.5分
                   
   - title: 爱情讯息
     date: '2026-12-25'
@@ -270,29 +450,29 @@ tracks:
     link: https://www.bilibili.com/video/BV1q77VzFEpS
     description: 7.5分
                   
-  - title: 愿与愁
-    date: '2026-12-25'
-    tags: [流行,林俊杰]
-    link: https://www.bilibili.com/video/BV1KQu1zmEHJ
-    description: 8分
-                  
   - title: 有何不可
     date: '2026-12-25'
     tags: [流行,许嵩]
     link: https://www.bilibili.com/video/BV1WF411o7i9
-    description: 很欢乐，7.5分
+    description: 很欢乐，7分
                   
   - title: 就是爱你
     date: '2026-12-25'
     tags: [流行,陶喆]
-    link: https://www.bilibili.com/video/BV1of4y1L7Zf
-    description: 经典神曲，7.5分
+    link: https://www.bilibili.com/video/BV1hS4y1e7TD
+    description: 经典神曲，8分
                   
   - title: 多远都要在一起
     date: '2026-12-25'
     tags: [流行]
     link: https://www.bilibili.com/video/BV1C14y1b78G
     description: 7分
+                      
+  - title: 遇见
+    date: '2026-12-25'
+    tags: [流行,孙燕姿]
+    link: https://www.bilibili.com/video/BV1Q44y1M7bB
+    description: 8分
                   
   - title: 心墙
     date: '2026-12-25'
@@ -304,7 +484,7 @@ tracks:
     date: '2026-12-25'
     tags: [流行,张杰]
     link: https://www.bilibili.com/video/BV1Ht4y1E73k
-    description: 7.5分
+    description: 8分
                       
   - title: 起风了
     date: '2026-12-25'
@@ -316,6 +496,36 @@ tracks:
     date: '2026-12-25'
     tags: [流行,薛之谦]
     link: https://www.bilibili.com/video/BV1J8411j7rN
+    description: 7分
+                      
+  - title: 海阔天空
+    date: '2026-12-25'
+    tags: [流行,粤语,Beyond]
+    link: https://www.bilibili.com/video/BV1dL411Z7uG
+    description: 9分
+                          
+  - title: 光辉岁月
+    date: '2026-12-25'
+    tags: [流行,粤语,Beyond]
+    link: https://www.bilibili.com/video/BV1xY4y1R7EC
+    description: 8分
+                          
+  - title: 真的爱你
+    date: '2026-12-25'
+    tags: [流行,粤语,Beyond]
+    link: https://www.bilibili.com/video/BV1G44y1c7zh
+    description: 其实是写给妈妈的，8.5分
+                          
+  - title: 喜欢你
+    date: '2026-12-25'
+    tags: [流行,粤语,Beyond]
+    link: https://www.bilibili.com/video/BV1RG411N7Xj
+    description: 8分
+                              
+  - title: 灰色轨迹
+    date: '2026-12-25'
+    tags: [流行,粤语,Beyond]
+    link: https://www.bilibili.com/video/BV1pK4y117B3
     description: 7.5分
           
   - title: 涅槃
@@ -323,11 +533,17 @@ tracks:
     tags: [流行]
     link: https://www.bilibili.com/video/BV1724y16778
     description: 还是有空灵的感觉，7分
+              
+  - title: 童话镇
+    date: '2026-12-26'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV1Kr421M7gd
+    description: 7分
              
   - title: 逐光筑昼
     date: '2026-12-24'
     tags: [二游,鸣潮]
-    link: https://www.bilibili.com/video/BV1724y16778
+    link: https://www.bilibili.com/video/BV1Vc4wzyEKU
     description: 黎那汐塔终章大决战主题曲，7.5分
                  
   - title: 铁花飞
@@ -406,7 +622,7 @@ tracks:
     date: '2026-12-24'
     tags: [二游,鸣潮]
     link: https://www.bilibili.com/video/BV1sRj1zcEhV
-    description: 吟游诗人，7分
+    description: 吟游诗人，6.5分
                      
   - title: 永不结束的歌
     date: '2026-12-24'
@@ -418,14 +634,68 @@ tracks:
     date: '2026-12-24'
     tags: [二游,鸣潮]
     link: https://www.bilibili.com/video/BV1qX8gzQEaw
-    description: 独一无二的情怀与牵绊是人类短暂而脆弱的一生中最闪耀的光辉、最值得珍藏的宝藏，7.5分
+    description: 独一无二的情怀与牵绊是人类短暂而脆弱的一生中最闪耀的光辉、最值得珍藏的宝藏，你才是那个更加偏执的人，7.5分
                          
   - title: 一千万种可能
     date: '2026-12-24'
     tags: [二游,鸣潮]
     link: https://www.bilibili.com/video/BV1ksmZYZEx2
     description: 椿的主题曲，伴星太棒了，7.5分
-                         
+                             
+  - title: 月声尽，心灯明
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1RMYF6kEze
+    description: 至~此~间，我~只~觉，流年~应有限，7分
+                                 
+  - title: RUNNING FOR YOUR LIFE
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1v5grznE4x
+    description: 冠军赛，7.5分
+                                 
+  - title: 繁星、新生，与你
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1ja4Ge9EME
+    description: 6.5分
+                                 
+  - title: 那颗星梦见的春日
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1C2cgzRExh
+    description: 7.5分
+                                 
+  - title: L!!!!ght
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1uLwSzVEcH
+    description: 7分
+                                     
+  - title: Catch Me If You Can
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV13sNb67Ecb
+    description: 6.5分
+                                     
+  - title: 星炬不熄
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV189F5zkEMX
+    description: 7分
+                                         
+  - title: Turning Around
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1JoGW6vEWB
+    description: 又是S赛主题曲，6.5分
+                                         
+  - title: 故风吟游之地
+    date: '2026-12-25'
+    tags: [二游,鸣潮]
+    link: https://www.bilibili.com/video/BV1Fer3YyE3n
+    description: 骑士、乡间、风车与水流、剑与魔法、勇者和恶龙，7分
+                     
   - title: Moon Halo
     date: '2026-12-24'
     tags: [二游,崩坏3]
@@ -485,7 +755,7 @@ tracks:
     tags: [纯音乐]
     link: https://www.bilibili.com/video/BV1Xk4y1J7zz
     description: 7分
-                                     
+                         
   - title: 羽根 (鸟之诗)
     date: '2026-12-24'
     tags: [纯音乐]
@@ -537,13 +807,13 @@ tracks:
   - title: 城南花已开
     date: '2026-12-24'
     tags: [纯音乐]
-    link: https://www.bilibili.com/video/BV1xJ411u76b
+    link: https://www.bilibili.com/video/BV1iN411p7gi
     description: 7分
                                          
   - title: Windy Hill
     date: '2026-12-24'
     tags: [纯音乐]
-    link: https://www.bilibili.com/video/BV1iN411p7gi
+    link: https://www.bilibili.com/video/BV11X4y1A7sn
     description: 连雨不知春去，一晴方觉夏深，7.5分
                                          
   - title: The Truth That You Leave
@@ -564,6 +834,12 @@ tracks:
     link: https://www.bilibili.com/video/BV1oJ411K7FN
     description: 我对上个时代日本动漫的刻板印象，8分
                                          
+  - title: Merry Christmas Mr.Lawrenc
+    date: '2026-12-25'
+    tags: [纯音乐,坂本龙一]
+    link: https://www.bilibili.com/video/BV1oK411q7mp
+    description: 8.5分
+                                         
   - title: 独角
     date: '2026-12-24'
     tags: [纯音乐]
@@ -576,6 +852,12 @@ tracks:
     link: https://www.bilibili.com/video/BV1wT4y1o7Mx
     description: 7.5分
                                              
+  - title: 𝑻𝒐𝒘𝒂𝒓𝒅𝒔 𝒕𝒉𝒆 𝑳𝒊𝒈𝒉𝒕
+    date: '2026-12-24'
+    tags: [纯音乐]
+    link: https://www.bilibili.com/video/BV1w8411D7HE
+    description: 7分
+                                             
   - title: Why Would I Ever
     date: '2026-12-24'
     tags: [英文]
@@ -585,7 +867,7 @@ tracks:
   - title: Left Alone
     date: '2026-12-24'
     tags: [英文]
-    link: https://www.bilibili.com/video/BV1wT4y1o7Mx
+    link: https://www.bilibili.com/video/BV1Zga86fEHB
     description: 7.5分
                                              
   - title: I Really Want to Stay at Your House
@@ -605,12 +887,48 @@ tracks:
     tags: [英文]
     link: https://www.bilibili.com/video/BV1tx4y1x718
     description: 7.5分
+                                                 
+  - title: Tek It
+    date: '2026-12-25'
+    tags: [英文]
+    link: https://www.bilibili.com/video/BV1Sz421D7Ef
+    description: 7分
+                                                     
+  - title: Sunshine Girl
+    date: '2026-12-25'
+    tags: [英文,日语]
+    link: https://www.bilibili.com/video/BV1588zzcEro
+    description: 7分
+                                                         
+  - title: Angel
+    date: '2026-12-25'
+    tags: [韩语]
+    link: https://www.bilibili.com/video/BV1fMJyzWE5z
+    description: Angel是天使的意思，7.5分
+                                                             
+  - title: 一天一天
+    date: '2026-12-25'
+    tags: [韩语,BIGBANG]
+    link: https://www.bilibili.com/video/BV1wW4y1D7pQ
+    description: 前奏无敌，7.5分
                                              
   - title: DINOSAUR
     date: '2026-12-24'
     tags: [韩语]
     link: https://www.bilibili.com/video/BV1Cv421y7c3
     description: Dinosaur！7分
+                                                 
+  - title: 眼 鼻 嘴
+    date: '2026-12-26'
+    tags: [韩语]
+    link: https://www.bilibili.com/video/BV1zi9yYvECF
+    description: 7.5分
+                                                 
+  - title: So Cynical (Badum)
+    date: '2026-12-24'
+    tags: [韩语]
+    link: https://www.bilibili.com/video/BV1aqXrY5Ek7
+    description: ba-ba-ba-ba-ba-ba-ba-ba-dum！7分
                                              
   - title: Way Back Home
     date: '2026-12-24'
@@ -645,12 +963,12 @@ tracks:
   - title: The Way I Still Love You
     date: '2026-12-24'
     tags: [英文]
-    link: https://www.bilibili.com/video/BV1zk4y1w7kH
+    link: https://www.bilibili.com/video/BV15F411t7br
     description: 前奏就无敌了，8.5分
                                                  
   - title: Call of Silence
     date: '2026-12-24'
-    tags: [韩语]
+    tags: [英文]
     link: https://www.bilibili.com/video/BV1EM411R7rZ
     description: 很激励，8分
                                                  
@@ -678,11 +996,97 @@ tracks:
     link: https://www.bilibili.com/video/BV11a411c7QD
     description: 8分
                                                          
+  - title: Monsters
+    date: '2026-12-25'
+    tags: [英文]
+    link: https://www.bilibili.com/video/BV1Ze4y1F7CV
+    description: 8分
+                                                         
+  - title: Something Just Like This
+    date: '2026-12-24'
+    tags: [英文]
+    link: https://www.bilibili.com/video/BV14g4y1Z7eZ
+    description: 8分
+                                                             
+  - title: Far Away From Home
+    date: '2026-12-25'
+    tags: [英文]
+    link: https://www.bilibili.com/video/BV1aq4y1g7eo
+    description: 8分
+                                                                 
+  - title: Someone Like You
+    date: '2026-12-25'
+    tags: [英文,Adele]
+    link: https://www.bilibili.com/video/BV16M411P7e2
+    description: 8.5分
+                                                                 
+  - title: We Don't Talk Anymore
+    date: '2026-12-25'
+    tags: [英文, Charlie Puth]
+    link: https://www.bilibili.com/video/BV1sG411K7mf
+    description: 8分
+                                                                 
+  - title: Die For You
+    date: '2026-12-25'
+    tags: [英文,瓦洛兰特]
+    link: https://www.bilibili.com/video/BV1zD4y1L7AN
+    description: 8分
+                                        
   - title: Wake
     date: '2026-12-24'
     tags: [英文]
     link: https://www.bilibili.com/video/BV16K411F7Zo
     description: One，Two，Three，Go！8分
+                                                             
+  - title: Numb
+    date: '2026-12-25'
+    tags: [英文,Linkin Park,LOL]
+    link: https://www.bilibili.com/video/BV1Mm4y1k7We
+    description: S1，8.5分
+                                                             
+  - title: Rise
+    date: '2026-12-25'
+    tags: [英文,LOL]
+    link: https://www.bilibili.com/video/BV1EW41167Yv
+    description: 登峰造极境，S8，7.5分
+                                                                 
+  - title: Burn It All Down
+    date: '2026-12-25'
+    tags: [英文,LOL]
+    link: https://www.bilibili.com/video/BV17Q4y1C7rP
+    description: S11，7分
+                                                                 
+  - title: Gods
+    date: '2026-12-25'
+    tags: [英文,LOL]
+    link: https://www.bilibili.com/video/BV1am4y1V7vf
+    description: S13，8分
+                                                                 
+  - title: Heavy Is The Crown
+    date: '2026-12-25'
+    tags: [英文,Linkin Park,LOL]
+    link: https://www.bilibili.com/video/BV1apsYeeEYC
+    description: S14，7.5分
+                                                                 
+  - title: KNOW MY NAME
+    date: '2026-12-25'
+    tags: [英文,LOL]
+    link: https://www.bilibili.com/video/BV1DRHU6LELy
+    description: 我们是冠军，S14，7.5分
+                                                                 
+  - title: Star Walkin'
+    date: '2026-12-25'
+    tags: [英文,Linkin Park,LOL]
+    link: https://www.bilibili.com/video/BV1A841147Ef
+    description: 伴奏太强了，S12，7.5分
+                                                                     
+  - title: Legends Never Die
+    date: '2026-12-25'
+    tags: [英文,LOL]
+    link: https://www.bilibili.com/video/BV1px411M7sn
+    description: S7，8分
+
+
 
 
 
