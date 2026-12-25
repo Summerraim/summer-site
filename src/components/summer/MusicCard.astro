@@ -1,0 +1,16 @@
+---
+// Adapted from Mizuki AnimeCard.astro (14da426): keep the text card and tags, omit the cover.
+interface Props { title: string; artist?: string; description?: string; tags: string[]; link?: string }
+const { title, artist, description, tags, link } = Astro.props;
+---
+<article class="group relative bg-(--card-bg) border border-(--line-divider) rounded-(--radius-large) overflow-hidden hover:shadow-lg min-w-0" data-music-card>
+  <div class="p-3">
+    <h2 class="text-sm font-bold text-black/90 dark:text-white/90 mb-1 leading-tight wrap-break-word">{title}</h2>
+    {description && <p class="text-black/60 dark:text-white/60 text-xs mb-2 line-clamp-2 wrap-break-word" title={description}>{description}</p>}
+    {artist && <p class="text-black/50 dark:text-white/50 text-xs mb-2 wrap-break-word">{artist}</p>}
+    {tags.length > 0 && <div class="flex flex-wrap gap-1 mt-2" aria-label="标签">
+      {tags.map(tag => <span class="px-1.5 py-0.5 bg-(--btn-regular-bg) text-black/70 dark:text-white/70 rounded text-xs wrap-break-word">{tag}</span>)}
+    </div>}
+    {link && <a href={link} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex rounded-md bg-(--btn-regular-bg) px-2 py-1 text-xs font-medium text-(--btn-content) hover:bg-(--btn-regular-bg-hover)">打开链接 ↗</a>}
+  </div>
+</article>

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "test": "node --test tests/activity.test.mjs",
+    "test": "node --test tests/activity.test.mjs tests/music-sort.test.mjs",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },

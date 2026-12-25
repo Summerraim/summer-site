@@ -2,7 +2,7 @@ export const site = {
   name: 'Summer',
   subtitle: '游戏开发者 / 设计者',
   intro: '',
-  avatar: '',
+  avatar: '/assets/avatar.jpg',
   contacts: [] as { label: string; url: string }[],
   hue: 240,
 };

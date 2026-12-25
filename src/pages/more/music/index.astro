@@ -1,4 +1,35 @@
 ---
-import PostIndex from '../../../components/summer/PostIndex.astro';
+import SummerLayout from '../../../layouts/SummerLayout.astro';
+import MizukiPageHeader from '../../../components/summer/MizukiPageHeader.astro';
+import MusicCard from '../../../components/summer/MusicCard.astro';
+import { getMusicTracks } from '../../../lib/content';
+import { musicFilterTags } from '../../../config/musicTags';
+import '../../../styles/music-grid.css';
+
+const tracks = getMusicTracks();
 ---
-<PostIndex title="音乐" types={["music"]} inlineTypes={["music"]} />
+<SummerLayout title="音乐" indexable={false}>
+  <section class="card-base anime-card-base z-10 px-6 sm:px-9 py-6 relative w-full" data-music-library>
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+      <MizukiPageHeader title="音乐" class="mb-0!" />
+      <div class="anime-filter-container" role="group" aria-label="音乐排序">
+        <button type="button" class="anime-filter-tag anime-active" data-music-sort="default" aria-pressed="true">默认排序</button>
+        <button type="button" class="anime-filter-tag" data-music-sort="recent" aria-pressed="false">最近添加</button>
+      </div>
+    </div>
+    <div class="anime-filter-container mb-4" role="group" aria-label="音乐标签筛选">
+      <button type="button" class="anime-filter-tag anime-active" data-music-filter="all" aria-pressed="true">All</button>
+      {musicFilterTags.map(tag => (
+        <button type="button" class="anime-filter-tag" data-music-filter={tag} aria-pressed="false">{tag}</button>
+      ))}
+    </div>
+    <div id="music-list-container" class="anime-grid-container grid gap-4 md:gap-6 anime-grid-mode">
+      {tracks.map(({ order, date, ...track }) => (
+        <div data-track-order={order} data-track-date={date} data-track-tags={JSON.stringify(track.tags)}><MusicCard {...track} /></div>
+      ))}
+    </div>
+    {tracks.length === 0 && <p class="muted">暂无内容。</p>}
+    <p class="muted" data-music-filter-empty hidden>没有带这个标签的歌曲。</p>
+    <nav class="music-pagination" data-music-pagination aria-label="音乐分页" hidden></nav>
+  </section>
+</SummerLayout>

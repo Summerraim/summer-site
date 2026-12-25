@@ -26,6 +26,18 @@ test('about and skills render with the Mizuki Markdown wrapper, even when empty'
     assert.ok(output.includes('card-base z-10 px-9 py-6 relative w-full'), route);
   }
 });
+test('music heading contains an anime-style card grid instead of a separate post-list heading card', () => {
+  const markup = html('more/music');
+  const library = markup.match(/<section[^>]+data-music-library\b[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(library, 'music page card');
+  const heading = library.indexOf('<h1');
+  const grid = library.indexOf('id="music-list-container"');
+  assert.ok(heading >= 0 && grid > heading, 'page title precedes the grid inside the same card');
+  assert.match(library, /anime-grid-container/);
+  assert.match(library.slice(heading, grid), /data-music-sort="default"[^>]*aria-pressed="true"/);
+  assert.match(library.slice(heading, grid), /data-music-sort="recent"[^>]*aria-pressed="false"/);
+});
+
 test('all approved routes build under the Pages base', () => {
   for (const route of paths) assert.match(html(route), /Summer/);
   assert.ok(html('').includes('href="/summer-site/projects/"'));
@@ -43,7 +55,7 @@ test('homepage cards use Mizuki post padding and centered columns', () => {
   assert.ok(home.includes('md:flex!'));
 });
 
-test('the homepage has four ordered sections and an activity empty state', () => {
+test('the homepage has four ordered sections and shows activity or its empty state', () => {
   const home = html('');
   let previous = -1;
   for (const id of ['featured-projects','featured-breakdowns','in-progress','recent-activity']) {
@@ -51,7 +63,8 @@ test('the homepage has four ordered sections and an activity empty state', () =>
     assert.ok(index > previous, id);
     previous = index;
   }
-  assert.match(home, /最近七天暂无更新/);
+  const activity = home.slice(home.indexOf('id="recent-activity"')).split('</section>')[0];
+  assert.match(activity, /最近七天暂无更新|<time datetime="[0-9-]+"/);
 });
 
 test('all routes keep the expanding search field and results inside the navbar', () => {

@@ -34,7 +34,9 @@ pnpm preview
 | technical / learning | 技能下的技术文章 / 学习记录 |
 | breakdown | 游戏拆解 |
 | essay / thought | 随笔长文 / 短想法 |
-| music / media / reading / lab | 音乐 / 影音 / 阅读 / 实验与创作 |
+| media / reading / lab | 影音 / 阅读 / 实验与创作 |
+
+音乐统一维护在 `src/data/music.md`；音乐页的标签筛选按钮（All 之后）在 `src/config/musicTags.ts` 的 `musicFilterTags` 里按顺序填写。在 `tracks` 下追加 `- title:`，同时填写 `date`（YYYY-MM-DD），可选 `tags`、`artist`、`description` 和 `link`。默认按文件顺序，最近添加按日期倒序，同日按文件顺序。
 
 项目字段：`title`、`date`、`cover`（如 `./cover.webp`）、`description`、`role`，及可选 `tags`、`order`（数字越小越靠前）、`videoUrl`、`demoUrl`、`sourceUrl`、`relatedPosts`、`relatedTimeline`。源码链接不必填写。游戏字段：`title`、`date`、`genres`，以及可选 `platform`、`playHours`、`impression`、`relatedPosts`。文章可选 `game`、`relatedProjects`、`cover`、`description`、`artist`、`link`。关联使用条目的英文文件名（不含扩展名；目录内的 index.md 使用目录名）。标签清单在 `src/config/tags.ts`，文章里手动填，构建会提示未知标签。图片与 Markdown 相邻；视频只给外链。
 

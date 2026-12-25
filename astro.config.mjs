@@ -8,6 +8,7 @@ export default defineConfig({
   base: '/summer-site/',
   trailingSlash: 'always',
   output: 'static',
+  devToolbar: { enabled: false },
   integrations: [
     svelte(),
     swup({

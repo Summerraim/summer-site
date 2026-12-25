@@ -1,0 +1,79 @@
+/* Grid rules from Mizuki anime.css (14da426), without cover styles. */
+.anime-card-base {
+  container-type: inline-size;
+}
+
+.anime-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  transition: gap 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === Grid Mode === */
+.anime-grid-container.anime-grid-mode {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@container (min-width: 30rem) {
+  .anime-grid-container.anime-grid-mode {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container (min-width: 48rem) {
+  .anime-grid-container.anime-grid-mode {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@container (min-width: 64rem) {
+  .anime-grid-container.anime-grid-mode {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Mizuki filter buttons, sized for the music header. */
+.anime-filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.anime-filter-tag {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line-divider);
+  border-radius: var(--radius-large);
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.anime-filter-tag:hover:not(.anime-active) {
+  background: var(--btn-regular-bg-hover);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.anime-filter-tag.anime-active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Pagination styling from Mizuki Pagination.astro. */
+[data-music-library] { scroll-margin-top: 5.5rem; }
+.music-pagination { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.music-pagination[hidden] { display: none; }
+.music-page-btn { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 0.5rem; background: var(--card-bg); color: var(--text); font-weight: 700; cursor: pointer; transition: background-color 0.15s ease, transform 0.15s ease; }
+.music-page-btn:hover:not(:disabled) { background: var(--btn-card-bg-hover); }
+.music-page-btn:active:not(:disabled) { background: var(--btn-card-bg-active); transform: scale(0.85); }
+.music-page-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.music-page-arrow { color: var(--btn-content); }
+.music-page-numbers { display: flex; flex-direction: row; align-items: center; gap: 0.15rem; border-radius: 0.5rem; background: var(--card-bg); }
+.music-page-numbers .music-page-btn { background: transparent; }
+.music-page-numbers .music-page-btn:hover:not(:disabled) { background: var(--btn-card-bg-hover); }
+.music-page-current { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: var(--primary); color: #fff; font-weight: 700; }
+.music-page-ellipsis { padding: 0 0.25rem; opacity: 0.65; }
