@@ -140,9 +140,9 @@ tracks:
         
   - title: One Last Kiss
     date: '2026-12-25'
-    tags: [日语]
+    tags: [日语,宇多田光]
     link: https://www.bilibili.com/video/BV1254y187SE
-    description: 8分
+    description: EVA，8分
             
   - title: Cry For Me
     date: '2026-12-25'
@@ -239,6 +239,42 @@ tracks:
     tags: [日语,米津玄师]
     link: https://www.bilibili.com/video/BV1uVp1zDEuW
     description: 电锯人：蕾塞篇，7.5分
+
+  - title: 声
+    date: '2026-12-26'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV1n14y1S7hz
+    description: 7.5分
+
+  - title: 蓝二乘
+    date: '2026-12-26'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV1rP4y1u7bb
+    description: 7分
+    
+  - title: 双人舞
+    date: '2026-12-26'
+    tags: [日语, 夜鹿]
+    link: https://www.bilibili.com/video/BV1i81QBXEC3
+    description: 7分
+                
+  - title: たぶん（大概）
+    date: '2026-12-26'
+    tags: [日语,YOASOBI]
+    link: https://www.bilibili.com/video/BV1vEn8z5EFq
+    description: 7分
+                    
+  - title: 好きだから
+    date: '2026-12-26'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1vEn8z5EFq
+    description: 7.5分
+                        
+  - title: 天ノ弱
+    date: '2026-12-26'
+    tags: [日语]
+    link: https://www.bilibili.com/video/BV1vs411W7iK
+    description: 8分
                  
   - title: 春娇与志明
     date: '2026-12-25'
@@ -437,6 +473,12 @@ tracks:
     tags: [流行,薛之谦]
     link: https://www.bilibili.com/video/BV19z4y1E7wZ
     description: 7.5分
+                  
+  - title: 演员
+    date: '2026-12-26'
+    tags: [流行,薛之谦]
+    link: https://www.bilibili.com/video/BV1i14y117hX
+    description: 8分
               
   - title: 偏爱
     date: '2026-12-25'
@@ -539,6 +581,48 @@ tracks:
     tags: [流行]
     link: https://www.bilibili.com/video/BV1Kr421M7gd
     description: 7分
+                  
+  - title: 空心人札记
+    date: '2026-12-26'
+    tags: [流行]
+    link: https://www.bilibili.com/video/BV1i3eGzPEdP   
+    description: 7分
+                      
+  - title: 爱错
+    date: '2026-12-26'
+    tags: [流行,王力宏]
+    link: https://www.bilibili.com/video/BV1NfxMedEU6
+    description: 7.5分
+                      
+  - title: 晴天
+    date: '2026-12-26'
+    tags: [流行,周杰伦]
+    link: https://www.bilibili.com/video/BV1BZbSzZEGT  
+    description: 8分  
+
+  - title: 青花瓷
+    date: '2026-12-26'
+    tags: [流行,周杰伦]
+    link: https://www.bilibili.com/video/BV1nw86zuE9T  
+    description: 7.5分
+                          
+  - title: 稻香
+    date: '2026-12-26'
+    tags: [流行,周杰伦]
+    link: https://www.bilibili.com/video/BV1Qyt6zQEG9  
+    description: 这是真回到初中了，8分
+                              
+  - title: 花海
+    date: '2026-12-26'
+    tags: [流行,周杰伦]
+    link: https://www.bilibili.com/video/BV1c3WU6YET4 
+    description: 8.5分
+                                  
+  - title: 泡沫
+    date: '2026-12-26'
+    tags: [流行,邓紫棋]
+    link: https://www.bilibili.com/video/BV1y8411i7Dd 
+    description: 7.5分
              
   - title: 逐光筑昼
     date: '2026-12-24'
@@ -778,7 +862,7 @@ tracks:
     date: '2026-12-24'
     tags: [纯音乐]
     link: https://www.bilibili.com/video/BV16L41117ZM
-    description: 仿佛往事浮现脑海，7.5分
+    description: 仿佛往事浮现脑海，8分
                                      
   - title: Daylight
     date: '2026-12-24'
@@ -966,11 +1050,17 @@ tracks:
     link: https://www.bilibili.com/video/BV15F411t7br
     description: 前奏就无敌了，8.5分
                                                  
+  - title: Call your name
+    date: '2026-12-26'
+    tags: [英文,澤野弘之& R!N/&Gemie]
+    link: https://www.bilibili.com/video/BV1Qo4y1V7GC
+    description: 8分
+                                                     
   - title: Call of Silence
     date: '2026-12-24'
-    tags: [英文]
-    link: https://www.bilibili.com/video/BV1EM411R7rZ
-    description: 很激励，8分
+    tags: [英文,澤野弘之& R!N/&Gemie]
+    link: https://www.bilibili.com/video/BV1bs4y1u7rk
+    description: 很激励，8.5分
                                                  
   - title: Take Me Hand
     date: '2026-12-24'
@@ -1028,10 +1118,16 @@ tracks:
                                                                  
   - title: Die For You
     date: '2026-12-25'
-    tags: [英文,瓦洛兰特]
+    tags: [英文,Valorant]
     link: https://www.bilibili.com/video/BV1zD4y1L7AN
     description: 8分
                                         
+  - title: Come Back To Me
+    date: '2026-12-26'
+    tags: [英文,宇多田光]
+    link: https://www.bilibili.com/video/BV1BCSXBqEUE
+    description: 7.5分
+                                            
   - title: Wake
     date: '2026-12-24'
     tags: [英文]
@@ -1085,10 +1181,4 @@ tracks:
     tags: [英文,LOL]
     link: https://www.bilibili.com/video/BV1px411M7sn
     description: S7，8分
-
-
-
-
-
-
 ---
